@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karma: The Universe's Most Patient Accountant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EC;
+    --ink: #1A1612;
+    --muted: #6B6259;
+    --accent-green: #2D6A4F;
+    --accent-green-light: #D8EDE4;
+    --accent-amber: #B5621E;
+    --accent-amber-light: #FAF0E4;
+    --accent-blue: #1C4D7A;
+    --accent-blue-light: #E4EEF7;
+    --border: rgba(26,22,18,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 17px;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(45,106,79,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 20%, rgba(181,98,30,0.25) 0%, transparent 60%);
+  }
+
+  /* Decorative concentric rings */
+  .hero-rings {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    pointer-events: none;
+    opacity: 0.06;
+  }
+  .hero-rings circle {
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 1;
+    animation: pulse-ring 6s ease-in-out infinite;
+  }
+  .hero-rings circle:nth-child(1) { r: 120; animation-delay: 0s; }
+  .hero-rings circle:nth-child(2) { r: 200; animation-delay: 0.5s; }
+  .hero-rings circle:nth-child(3) { r: 280; animation-delay: 1s; }
+  .hero-rings circle:nth-child(4) { r: 340; animation-delay: 1.5s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fade-up 0.9s ease both;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid rgba(247,243,236,0.3);
+    border-radius: 100px;
+    padding: 5px 14px;
+    color: rgba(247,243,236,0.7);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+    color: var(--cream);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #C9A97A;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(247,243,236,0.65);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(247,243,236,0.4);
+    text-decoration: none;
+  }
+
+  .hero-scroll svg {
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .section { margin-bottom: 3.5rem; }
+
+  /* ── Section label ── */
+  .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Body text ── */
+  p { margin-bottom: 1.2rem; color: var(--ink); }
+
+  strong { font-weight: 500; }
+
+  em { font-style: italic; }
+
+  /* ── Pull quote ── */
+  .pullquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.55;
+    color: var(--accent-green);
+    border-left: 3px solid var(--accent-green);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  /* ── Guna cards ── */
+  .guna-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 1.75rem 0;
+  }
+
+  .guna-card {
+    background: var(--cream);
+    padding: 1.5rem 1.25rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .guna-card:hover { background: #F0EBE1; }
+
+  .guna-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .dot-dark { background: #2C2C2A; color: #D3D1C7; }
+  .dot-fire { background: var(--accent-amber-light); color: var(--accent-amber); }
+  .dot-light { background: var(--accent-green-light); color: var(--accent-green); }
+
+  .guna-name {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .guna-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .guna-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+    display: inline-block;
+  }
+
+  .badge-dark { background: #2C2C2A; color: #D3D1C7; }
+  .badge-mid  { background: var(--accent-blue-light); color: var(--accent-blue); }
+  .badge-good { background: var(--accent-green-light); color: var(--accent-green); }
+
+  /* ── Stats row ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 2rem 0;
+  }
+
+  .stat-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── Highlight box ── */
+  .highlight-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 18px;
+    padding: 2rem 2rem;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,106,79,0.4), transparent 70%);
+    pointer-events: none;
+  }
+
+  .highlight-box p {
+    color: rgba(247,243,236,0.8);
+    font-size: 1rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+  }
+
+  .highlight-box .hl-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* ── Footer note ── */
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  /* ── Scroll reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 560px) {
+    .stat-row { grid-template-columns: 1fr; }
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .page { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <svg class="hero-rings" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="350" cy="350"/>
+    <circle cx="350" cy="350"/>
+    <circle cx="350" cy="350"/>
+    <circle cx="350" cy="350"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-tag">Vedic Wisdom · Karma · Jyotish</span>
+    <h1>Karma: The Universe's Most <em>Patient</em> Accountant</h1>
+    <p class="hero-sub">You know that awkward moment when something goes wrong and you think "did I deserve this?" — according to ancient Vedic knowledge, the answer might just be yes.</p>
+    <a href="#article" class="hero-scroll">
+      Read on
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<!-- Article -->
+<main class="page" id="article">
+
+  <!-- Intro -->
+  <section class="section reveal">
+    <div class="label">What even is karma?</div>
+    <p>The word <em>Jyotish</em> — Vedic Astrology — literally means <strong>"light"</strong> in Sanskrit. And that's exactly what this ancient knowledge offers: a torch to help you see the path you've been walking on (sometimes completely in the dark, let's be honest).</p>
+    <p>At its core, karma is governed by one beautifully inconvenient law handed down by the Vedas:</p>
+    <div class="pullquote">"What you sow, you shall reap." — The shortest and most uncomfortable truth in the universe.</div>
+    <p>Not metaphorically. Not eventually-maybe-if-the-stars-align. With the quiet precision of a cosmic spreadsheet that never loses a single entry. Every action — big or small, private or public — gets logged. And at some point, the balance comes due.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Three Gunas -->
+  <section class="section reveal">
+    <div class="label">The three flavors of action</div>
+    <p>The Vedas describe three qualities of nature — called <em>gunas</em> — that color every single thing we do. Think of them as the energetic signature behind your choices, shaping not just what you do but <em>why</em> and <em>how</em> you do it.</p>
+
+    <div class="guna-grid">
+      <div class="guna-card">
+        <div class="guna-dot dot-dark">🌑</div>
+        <div class="guna-name">Tamas — Ignorance</div>
+        <div class="guna-desc">Actions driven by laziness, denial, or self-destruction. This karma is fast and heavy — it can come back in this very lifetime, no waiting required.</div>
+        <span class="guna-badge badge-dark">Dense karma</span>
+      </div>
+      <div class="guna-card">
+        <div class="guna-dot dot-fire">🔥</div>
+        <div class="guna-name">Rajas — Passion</div>
+        <div class="guna-desc">A cocktail of good intentions and selfish impulses. You get a little of both — some joy, some suffering, some confusion about why you have both at once. Very human.</div>
+        <span class="guna-badge badge-mid">Mixed results</span>
+      </div>
+      <div class="guna-card">
+        <div class="guna-dot dot-light">✨</div>
+        <div class="guna-name">Sattva — Goodness</div>
+        <div class="guna-desc">Charity, compassion, genuine selfless service. This karma lifts you in this life and the next. The cosmic algorithm rewards generosity with compounding interest.</div>
+        <span class="guna-badge badge-good">Positive karma</span>
+      </div>
+    </div>
+
+    <p>Your past actions in these three modes shape your present character — and your present actions are already writing your future. Which means you are, right now, authoring your own karma. No pressure.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Stats -->
+  <section class="section reveal">
+    <div class="label">The numbers that matter</div>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">28%</div>
+        <div class="stat-label">of your destiny is open to change through conscious action</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">lifetimes of karma you may be quietly working through right now</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1</div>
+        <div class="stat-label">simple rule: your actions build your future. always.</div>
+      </div>
+    </div>
+    <p>That 28% figure comes directly from Vedic tradition. Your birth chart — what astrologers call your <em>cosmic passport</em> — maps the karma you arrived with. The fixed part is fixed. But that 28%? That's yours to work with.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Timing -->
+  <section class="section reveal">
+    <div class="label">Karma has no fixed schedule</div>
+    <p>Here's where it gets interesting (and slightly inconvenient for those of us who like instant feedback). Karma ripens at different speeds. Some comes back fast — like, this-season fast. Some takes decades. And some arrives from past lives entirely, showing up as patterns in your current existence that seem to have no obvious origin.</p>
+    <p>This is why it's easy to dismiss karma when things feel "random." But zoom out far enough and the logic is always there. Vedic Astrology helps you zoom out — giving you the map so you can stop being surprised by the terrain.</p>
+  </section>
+
+  <!-- Dark highlight box -->
+  <div class="highlight-box reveal">
+    <div class="hl-heading">So, can you actually fix it?</div>
+    <p>Yes — and this is the hopeful part. A Vedic astrologer can identify the weak spots in your chart and prescribe <em>upayas</em>: specific remedies tailored to <em>you</em>. Not generic "think positive" advice or motivational posters. Real, personalized tools for shifting your trajectory within that 28% window of possibility.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Closing -->
+  <section class="section reveal">
+    <div class="label">The bigger picture</div>
+    <p>The real gift of Vedic knowledge isn't fortune-telling — it's <strong>awareness</strong>. When you understand why certain patterns keep showing up in your life, you stop feeling like a passenger on someone else's train. You start becoming the driver.</p>
+    <p>We as humanity have always been most at peace when we think about the consequences of our actions — not out of fear, but out of genuine care for the ripples we send out. Every kindness, every cruelty, every ignored moment of choice: it all goes into the ledger.</p>
+    <p>The cosmic wheel keeps spinning either way. The only question is: what are you putting into it?</p>
+  </section>
+
+  <p class="footer-note">Inspired by the teachings of <em>Brihat Parashara Hora Shastra</em> (BPHS) &amp; Vedic Jyotish tradition.</p>
+
+</main>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
